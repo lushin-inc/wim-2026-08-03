@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dan Faber — WIM Pre-Read</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --stable:#21245C; --fresh:#00ADED; --energetic:#0045C2;
+  --passionate:#E34554; --fireball:#F05A28; --limitless:#FAB040;
+  --gray:#EDEDED; --white:#fff; --body:#333; --subtle:#666;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',Arial,sans-serif;color:var(--body);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 28px 80px}
+
+.eyebrow{font-size:13px;font-weight:300;color:var(--subtle);letter-spacing:.02em}
+.pagetitle{font-size:22px;font-weight:500;color:var(--stable);margin-top:2px}
+
+nav{margin:26px 0 34px;display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:13px;font-weight:400;color:var(--subtle);text-decoration:none}
+nav a:hover{color:var(--fresh)}
+nav a.on{color:var(--stable);font-weight:500}
+
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tile{display:flex;flex-direction:column;justify-content:flex-end;height:440px;border-radius:20px;padding:30px;color:#fff;text-decoration:none;transition:transform .16s ease}
+.tile:hover{transform:translateY(-4px)}
+.tile .who{font-size:15px;font-weight:300;opacity:.85}
+.tile .what{font-size:34px;font-weight:600;line-height:1.1;margin-top:8px}
+.t1{background:linear-gradient(160deg,#E34554,#F05A28);box-shadow:0 18px 40px -14px rgba(227,69,84,.55)}
+.t2{background:radial-gradient(circle at 20% 10%,#0045C2,#00ADED);box-shadow:0 18px 40px -14px rgba(0,69,194,.5)}
+.t3{background:radial-gradient(circle at 20% 10%,#21245C,#00ADED);box-shadow:0 18px 40px -14px rgba(33,36,92,.5)}
+.t4{background:linear-gradient(160deg,#F05A28,#FAB040);box-shadow:0 18px 40px -14px rgba(240,90,40,.5)}
+
+.view{display:none}
+.view.on{display:block}
+#home.on{display:block}
+
+.vhead{border-radius:18px;padding:26px 30px;color:#fff;margin-bottom:34px}
+.vhead .who{font-size:15px;font-weight:300;opacity:.85}
+.vhead h2{font-size:30px;font-weight:600;line-height:1.15;margin-top:4px}
+.h1c{background:linear-gradient(160deg,#E34554,#F05A28)}
+.h2c{background:radial-gradient(circle at 20% 10%,#0045C2,#00ADED)}
+.h3c{background:radial-gradient(circle at 20% 10%,#21245C,#00ADED)}
+.h4c{background:linear-gradient(160deg,#F05A28,#FAB040)}
+
+h3{font-size:17px;font-weight:500;color:var(--stable);margin:34px 0 12px}
+h4{font-size:14px;font-weight:500;color:var(--stable);margin:20px 0 6px}
+p{margin:0 0 12px;font-size:15px}
+ul{margin:0 0 14px;padding-left:20px}
+li{font-size:15px;margin-bottom:7px}
+li ul{margin:6px 0 0}
+li li{font-size:14px;color:#444}
+strong{font-weight:600;color:var(--stable)}
+.sub{font-size:13px;color:var(--subtle);font-weight:300}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:8px}
+.stat{background:var(--gray);border-radius:14px;padding:18px 20px}
+.stat .n{font-size:27px;font-weight:600;color:var(--stable);line-height:1.1}
+.stat .l{font-size:12px;color:var(--subtle);font-weight:300;margin-top:5px}
+.stat.hot .n{color:var(--passionate)}
+.stat.good .n{color:var(--energetic)}
+
+table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:14px}
+th{background:var(--stable);color:#fff;font-weight:500;text-align:left;padding:10px 12px;font-size:13px}
+td{padding:10px 12px;border-bottom:1px solid #e4e4e4}
+tr:nth-child(even) td{background:#fafafa}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.neg{color:var(--passionate);font-weight:500}
+.pos{color:var(--energetic);font-weight:500}
+
+.bar{height:9px;background:#e0e0e0;border-radius:5px;overflow:hidden;margin-top:8px}
+.bar span{display:block;height:100%;border-radius:5px}
+
+.callout{background:var(--gray);border-left:4px solid var(--fresh);border-radius:0 12px 12px 0;padding:18px 22px;margin:18px 0}
+.callout.warn{border-left-color:var(--passionate)}
+.callout h4{margin-top:0}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+
+details{background:var(--gray);border-left:4px solid var(--fresh);border-radius:0 12px 12px 0;padding:16px 22px;margin:14px 0}
+details summary{cursor:pointer;font-weight:500;color:var(--stable);font-size:15px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";color:var(--fresh)}
+details[open] summary::before{content:"▾ "}
+details .inner{margin-top:14px}
+
+.ask{border-radius:14px;padding:20px 24px;margin-bottom:16px;background:var(--gray);border-left:4px solid var(--fireball)}
+.ask .q{font-size:16px;font-weight:600;color:var(--stable);margin-bottom:8px}
+
+.pill{display:inline-block;font-size:11px;font-weight:500;padding:3px 11px;border-radius:20px;color:#fff;vertical-align:middle;margin-left:8px}
+.p-stall{background:var(--passionate)}
+.p-live{background:var(--energetic)}
+.p-new{background:var(--limitless);color:#5a3b00}
+
+@media(max-width:900px){
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .tile{height:260px}
+  .tile .what{font-size:26px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Dan Faber</div>
+  <div class="pagetitle">WIM Pre-Read</div>
+
+  <nav>
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#number" data-nav="number">The Number</a>
+    <a href="#pipeline" data-nav="pipeline">Pipeline</a>
+    <a href="#book" data-nav="book">Book of Business</a>
+    <a href="#next" data-nav="next">Next 30 Days</a>
+  </nav>
+
+  <!-- HOME -->
+  <div class="view on" id="home">
+    <div class="tiles">
+      <a class="tile t1" href="#number"><span class="who">Where I am</span><span class="what">The Number</span></a>
+      <a class="tile t2" href="#pipeline"><span class="who">What's live</span><span class="what">Pipeline</span></a>
+      <a class="tile t3" href="#book"><span class="who">What I'm holding</span><span class="what">Book of Business</span></a>
+      <a class="tile t4" href="#next"><span class="who">What I'm doing</span><span class="what">Next 30 Days</span></a>
+    </div>
+  </div>
+
+  <!-- NUMBER -->
+  <div class="view" id="number">
+    <div class="vhead h1c"><span class="who">Dan Faber</span><h2>The Number</h2></div>
+
+    <div class="stats">
+      <div class="stat"><div class="n">$189,180</div><div class="l">Actual through June</div></div>
+      <div class="stat"><div class="n">$289,268</div><div class="l">Baseline through June</div></div>
+      <div class="stat hot"><div class="n">$100,088</div><div class="l">Behind baseline</div></div>
+      <div class="stat"><div class="n">65%</div><div class="l">Of baseline pace</div></div>
+    </div>
+    <div class="bar"><span style="width:65%;background:linear-gradient(90deg,#E34554,#F05A28)"></span></div>
+    <p class="sub" style="margin-top:8px">Full-year baseline is $640,726.</p>
+
+    <h3>The gap is closing month over month</h3>
+    <p>The $100K is banked history. The more useful read is the monthly variance, which has gone from $24.6K in January to $3.2K in June.</p>
+
+    <table>
+      <tr><th>Month</th><th style="text-align:right">Baseline</th><th style="text-align:right">Actual</th><th style="text-align:right">Variance</th></tr>
+      <tr><td>January</td><td class="num">46,961</td><td class="num">22,330</td><td class="num neg">24,631</td></tr>
+      <tr><td>February</td><td class="num">46,711</td><td class="num">25,330</td><td class="num neg">21,381</td></tr>
+      <tr><td>March</td><td class="num">46,715</td><td class="num">34,330</td><td class="num neg">12,385</td></tr>
+      <tr><td>April</td><td class="num">48,113</td><td class="num">30,430</td><td class="num neg">17,683</td></tr>
+      <tr><td>May</td><td class="num">49,566</td><td class="num">28,730</td><td class="num neg">20,836</td></tr>
+      <tr><td>June</td><td class="num">51,202</td><td class="num">48,030</td><td class="num neg">3,172</td></tr>
+    </table>
+
+    <div class="callout">
+      <h4>June was 94% of baseline</h4>
+      <p>Best month of the year, and more than double January. The question I want to pressure-test with you is whether June is the new floor or a spike.</p>
+    </div>
+
+    <h3>What the back half requires</h3>
+    <ul>
+      <li><strong>$58,576 a month</strong> to hold baseline July through December and finish $100K short.</li>
+      <li><strong>$75,258 a month</strong> to close the full gap and land on $640,726.</li>
+      <li>June came in at $48,030. Holding June flat still leaves me roughly $7.4K under the July baseline, and the baseline climbs every month after that.</li>
+    </ul>
+
+    <div class="callout warn">
+      <h4>The recurring base moved after June closed</h4>
+      <ul>
+        <li>Keramida out at $3,100 a month, ended June.</li>
+        <li>Enliven off recurring — under LOI, and the acquirer mandated a different training program.</li>
+        <li>Home Nation up $2,000 a month.</li>
+        <li>Hypesonic on at $1,000 a month.</li>
+      </ul>
+      <p style="margin-top:10px">Net, I replaced roughly what I lost. That is the thing I keep running into — I am selling at about the rate the bucket leaks.</p>
+    </div>
+  </div>
+
+  <!-- PIPELINE -->
+  <div class="view" id="pipeline">
+    <div class="vhead h2c"><span class="who">Dan Faber</span><h2>Pipeline</h2></div>
+
+    <p>Six open deals. Two of them are the ones that decide my quarter.</p>
+
+    <h3>SW Commercial Roofing — hiring license, then retainer <span class="pill p-stall">Stalled</span></h3>
+    <ul>
+      <li>Referral from Joel at Next Modular. Seven million dollar company, owner Aaron Anglemyer is selling everything himself.</li>
+      <li>He has hired two salespeople and both failed. Hiring license first, then $3,000 a month once he hires.</li>
+      <li>Verbal green light — he no-showed the decision call, I called him ten minutes later, he said he had talked to Darin and they were good to go.</li>
+      <li><strong>Then he declined the rescheduled meeting and I have not heard from him since.</strong></li>
+      <li>Both deals are sitting in the pipeline off a verbal that has not been re-confirmed in ten days.</li>
+    </ul>
+
+    <h3>Hubexo — hiring license <span class="pill p-live">Quote out</span></h3>
+    <ul>
+      <li>Quote sent: <strong>$17,848</strong>. One license, 15 registrations, across all five regions.</li>
+      <li>No response yet.</li>
+      <li>Path in is Sohail, director of global sales operations. Darren Nesbitt, the CRO, will not respond to me directly — Sohail is the inroad and that meeting went well.</li>
+      <li>The North American license already expired, which is the urgency lever on their side.</li>
+      <li>If the regions like it, they scale from one of each role per region. That is the ALRO version of this account — 22 offices globally at about half the volume of North America.</li>
+    </ul>
+
+    <div class="callout warn">
+      <h4>One thing to fix in HubSpot before we talk</h4>
+      <p>The pipeline shows Hubexo hiring license as two deals, US and Other Office. The quote I sent is a single license covering all five regions. I need to collapse those into one or re-split the amounts so the forecast is not double-counting.</p>
+    </div>
+
+    <details>
+      <summary>The other four deals</summary>
+      <div class="inner">
+        <ul>
+          <li><strong>Barry Sales</strong> <span class="pill p-new">New</span> — meet and greet with Gabi today.</li>
+          <li><strong>Browning Day 2.0</strong> — reactivation. They want to fund it with grant money, which slows everything down and adds paperwork. I have resources on it now if it ever comes up for anyone else.</li>
+          <li><strong>SW Commercial Roofing</strong> — retainer and hiring license, both covered above.</li>
+          <li><strong>Hubexo</strong> — US and Other Office, both covered above.</li>
+        </ul>
+      </div>
+    </details>
+
+    <h3>How the pipeline is getting built</h3>
+    <ul>
+      <li>Nearly everything live came from referrals or a client relationship, not from anything I can repeat on purpose.</li>
+      <li>SW Roofing came from a heart-to-heart with Joel the Friday before he sent it. Grateful for it, but I can't run that play again deliberately.</li>
+      <li>Self-sourced is the gap. I have started riding along on cold calls with Gabi and I have another block Thursday.</li>
+      <li>Webinar follow-up produced one inbound who came through the OMG site and has not responded since.</li>
+    </ul>
+  </div>
+
+  <!-- BOOK -->
+  <div class="view" id="book">
+    <div class="vhead h3c"><span class="who">Dan Faber</span><h2>Book of Business</h2></div>
+
+    <p>Roughly a third of the book feels like it could leave tomorrow. Here is where I'd put each one.</p>
+
+    <h3>At risk</h3>
+    <ul>
+      <li><strong>Hubexo</strong> — the reorg landed and marketing fell off a cliff. Five teams show up to every session demoralized and people are starting to leave. Working on head-screwed-on-straight more than skill right now. Survived Kyle's cost-cut test earlier, which is the reason I think it holds.</li>
+      <li><strong>Visterra</strong> — private equity owned and buying landscaping offices one after another. None of the acquired offices have goals and they aren't willing to set them. We're past $1M in tracked ROI on $60K spent — the McGraw ROI format is the only reason I think we're still there.</li>
+      <li><strong>Next Modular</strong> — sales side just needs to not fall backwards; the real problem is ops and that isn't mine. Ran a role play with Joel's two remaining salespeople and it went badly in front of him. Joel is also the source of the SW Roofing referral, so the relationship is strong even where the numbers aren't.</li>
+      <li><strong>Browning Day</strong> — reactivation stuck behind grant funding.</li>
+    </ul>
+
+    <h3>Lost since we last talked</h3>
+    <ul>
+      <li><strong>Keramida</strong> — $3,100 a month, ended June. Their COO emailed Jared saying they wouldn't pay the invoice. I found out from my commission sheet, then walked into the team meeting and told them myself.
+        <ul>
+          <li>They fired their only BD person, and before that the contact who signed up left three months in.</li>
+          <li>The model was always broken — consultants told to sell, not paid to sell, and angry about it.</li>
+          <li>This is the one I think you'd say I shouldn't have taken. I still take almost everything, and I want to talk about where that line actually is.</li>
+        </ul>
+      </li>
+      <li><strong>Enliven</strong> — under LOI, acquirer required a different program.</li>
+    </ul>
+
+    <h3>Solid</h3>
+    <ul>
+      <li><strong>Home Nation</strong> — up $2,000 a month. Left for six months, went backwards, came back. Adding another rep to the second training group this week.</li>
+      <li><strong>PartnerCentric</strong>, <strong>Bulwark</strong>, <strong>Rediem</strong>, <strong>AppointLink</strong>, <strong>Bullpen</strong> — steady. Bullpen is changing how they go to market and the leadership goals worksheet cleared up a lot of confusion there.</li>
+      <li><strong>Hypesonic</strong> — new, $1,000 a month. Told her she wasn't ready two months ago, she came back and said she was. Still not certain she is, but she's at $250K in six months and wants $1M ARR.</li>
+    </ul>
+
+    <details>
+      <summary>The frame I've been using since your three buckets</summary>
+      <div class="inner">
+        <p>You put mature accounts into skill decay, head screwed on straight, and strategy. That landed. Where I've applied it:</p>
+        <ul>
+          <li><strong>Skill decay</strong> — foundation work people got sloppy with. Pain funnel, upfront contracts, budget. Running the define-it-then-role-play-it structure you described.</li>
+          <li><strong>Head screwed on straight</strong> — Hubexo and Next Modular, mostly. A lot of my hours right now.</li>
+          <li><strong>Strategy</strong> — the transition older accounts make when the groundbreaking stuff is done.</li>
+        </ul>
+        <p>The reason it helped: I was doing a lot of the middle bucket and feeling bad about it, like it wasn't what they were paying me for. Naming it changed how I show up to those sessions.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- NEXT -->
+  <div class="view" id="next">
+    <div class="vhead h4c"><span class="who">Dan Faber</span><h2>Next 30 Days</h2></div>
+
+    <h3>What you asked for last time, and where it stands</h3>
+    <table>
+      <tr><th>Commitment</th><th>Status</th></tr>
+      <tr><td>Split HubSpot into assessment/SEIA, retainer, and business-projects pipelines by end of July</td><td>Confirm with you today</td></tr>
+      <tr><td>Move SW Commercial Roofing into the correct pipeline</td><td>Doing this alongside the US/Other Office cleanup</td></tr>
+      <tr><td>Zoom clips walking through OMG candidate results so regional presidents can circulate them</td><td>Building — including a "here's why this one is a no" version</td></tr>
+      <tr><td>One-on-ones with the four regional presidents on their initial results</td><td>Scheduling behind the Hubexo license</td></tr>
+      <tr><td>Ride along on cold calls with Gabi</td><td>Done once, another block Thursday</td></tr>
+      <tr><td>Role play with Joel's remaining salespeople on skill decay</td><td>Ran it, went badly, running it again</td></tr>
+      <tr><td>Log every referral intro and webinar registrant in HubSpot immediately</td><td>In place — found and fixed the wrong contact owner on the Weston Trading lead</td></tr>
+      <tr><td>Loop Naarah and Rob in ahead of any marketing or webinar resource needs</td><td>In place</td></tr>
+    </table>
+
+    <h3>What I'm driving</h3>
+    <ul>
+      <li>Get SW Roofing re-confirmed and started, or take it out of the forecast.</li>
+      <li>Close the Hubexo hiring license and use the regional presidents to open the global conversation.</li>
+      <li>Keep June's run rate as the floor rather than the exception.</li>
+      <li>Build one repeatable source of new business that isn't a referral I got lucky on.</li>
+      <li>Work the past-client and past-prospect list I rebuilt — roughly 20,000 names filtered down to the ones with intent, plus 7,000 archived email threads organized by person.</li>
+    </ul>
+
+    <h3>What I want from you today</h3>
+
+    <div class="ask">
+      <div class="q">SW Roofing — how hard do I push?</div>
+      <p>Verbal yes, then a no-show, then a declined reschedule, then silence. He's scattered but genuine. I don't want to chase him into a no, and I don't want to leave two deals in the forecast on a verbal that's ten days cold. What's the move and what's the language?</p>
+    </div>
+
+    <div class="ask">
+      <div class="q">Hubexo — timing on the follow-up</div>
+      <p>Quote's been out five days. Their North American license already expired, so urgency is on their side, not mine. I like your "when do we reconnect for State of the Union?" email. Is that the right one here, or do I go through Kyle instead of waiting on Sohail?</p>
+    </div>
+
+    <div class="ask">
+      <div class="q">The bucket leaks as fast as I fill it</div>
+      <p>I closed roughly the same dollars I just lost. A third of the book feels shaky. Do I spend the next quarter on retention plays for the shaky third, or accept the churn and put the hours into new business? I don't think I can do both well.</p>
+    </div>
+
+    <div class="ask">
+      <div class="q">Where's my line on which accounts to take?</div>
+      <p>Keramida was money and I helped some people, and it was also two years of a broken model. I still say yes to almost everything. I'd like your actual filter, not the principle.</p>
+    </div>
+
+    <div class="ask">
+      <div class="q">Speaking up while I'm behind</div>
+      <p>You caught this last time — I sit on things because my results don't back me up yet. You asked whether I talked to Alex last year. I'm working on it, and I want to keep it on the table rather than let it quietly go away.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+var views=['home','number','pipeline','book','next'];
+function go(){
+  var h=(location.hash||'#home').slice(1);
+  if(views.indexOf(h)<0)h='home';
+  views.forEach(function(v){
+    document.getElementById(v).classList.toggle('on',v===h);
+  });
+  document.querySelectorAll('nav a').forEach(function(a){
+    a.classList.toggle('on',a.getAttribute('data-nav')===h);
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',go);
+go();
+</script>
+</body>
+</html>
